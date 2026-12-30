@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Type Master</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Type Master home">⌨ Type Master</a>
+      <label class="theme-control">
+        Theme
+        <select id="theme-select" aria-label="Choose theme">
+          <option value="dark">Dark</option>
+          <option value="light">Light</option>
+          <option value="dracula">Dracula</option>
+          <option value="nord">Nord</option>
+        </select>
+      </label>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">A LITTLE PRACTICE GOES A LONG WAY</p>
+      <h1>Test your typing speed.</h1>
+      <p class="subtitle">Type the words below and see how fast you can go.</p>
+    </section>
+
+    <section class="controls" aria-label="Test settings">
+      <div class="control-group">
+        <span class="control-label">Time</span>
+        <div class="button-row" id="time-options">
+          <button class="mode-button active" data-seconds="15">15s</button>
+          <button class="mode-button" data-seconds="30">30s</button>
+          <button class="mode-button" data-seconds="60">60s</button>
+          <button class="mode-button" data-seconds="120">120s</button>
+        </div>
+      </div>
+      <div class="control-group toggles">
+        <label><input type="checkbox" id="punctuation-toggle"> Punctuation</label>
+        <label><input type="checkbox" id="numbers-toggle"> Numbers</label>
+      </div>
+    </section>
+
+    <section class="test-card">
+      <div class="test-meta">
+        <div><span class="meta-label">TIME LEFT</span><strong id="timer">15</strong></div>
+        <div><span class="meta-label">WPM</span><strong id="live-wpm">0</strong></div>
+        <div><span class="meta-label">ACCURACY</span><strong id="live-accuracy">100%</strong></div>
+      </div>
+
+      <div id="text-display" class="text-display" aria-label="Text to type"></div>
+
+      <label class="sr-only" for="input-field">Type the displayed text here</label>
+      <textarea id="input-field" rows="2" autocomplete="off" autocapitalize="off"
+        spellcheck="false" placeholder="Click here and start typing..."></textarea>
+
+      <div class="test-actions">
+        <span id="status-message" aria-live="polite">The timer starts when you type.</span>
+        <button id="reset-button" class="reset-button">↻ Restart test</button>
+      </div>
+    </section>
+
+    <section id="results" class="results hidden" aria-live="polite">
+      <p class="eyebrow">TEST COMPLETE</p>
+      <h2>Nice work!</h2>
+      <div class="result-grid">
+        <div><span>Raw WPM</span><strong id="raw-wpm">0</strong></div>
+        <div><span>Net WPM</span><strong id="net-wpm">0</strong></div>
+        <div><span>Accuracy</span><strong id="final-accuracy">100%</strong></div>
+        <div><span>Consistency</span><strong id="consistency">—</strong></div>
+      </div>
+      <p id="character-stats" class="character-stats"></p>
+      <p class="best-score">Personal best: <strong id="personal-best">0 WPM</strong></p>
+      <button id="try-again-button" class="primary-button">Try another test</button>
+    </section>
+
+    <footer>Tip: Press <kbd>Esc</kbd> or <kbd>Tab</kbd> then <kbd>Enter</kbd> to restart.</footer>
+  </main>
+</body>
+</html>
