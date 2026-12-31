@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="serika-dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Type Master — Monkeytype Clone</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Lexend+Deca:wght@400;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+            sans: ['"Lexend Deca"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="min-h-screen flex flex-col font-mono antialiased selection:bg-yellow-500/20">
+  <div class="w-full max-w-5xl mx-auto px-5 sm:px-8 py-6 flex-1 flex flex-col">
+    <!-- Top Navigation / Brand -->
+    <header class="flex flex-wrap items-center justify-between gap-4 mb-8">
+      <button
+        id="logo-btn"
+        type="button"
+        class="flex items-center gap-2.5 group focus:outline-none"
+        title="Restart test"
+      >
+        <span class="text-main transition-transform group-hover:scale-105">
+          <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="5" width="20" height="14" rx="2.5"></rect>
+            <path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M8 13h.01M12 13h.01M16 13h.01M7 16h10"></path>
+          </svg>
+        </span>
+        <div class="text-left leading-none">
+          <span class="block font-sans text-2xl font-bold tracking-tight">type<span class="text-main">master</span></span>
+          <span class="block text-[10px] tracking-[0.2em] uppercase text-sub mt-0.5">monkeytype clone</span>
+        </div>
+      </button>
+
+      <!-- Personal Best Badge + Theme + Sound -->
+      <div class="flex items-center gap-3 text-xs">
+        <div
+          id="pb-badge"
+          class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-lg panel-bg text-sub"
+          title="Personal best for the active mode"
+        >
+          <svg class="w-3.5 h-3.5 text-main" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"></path>
+          </svg>
+          <span>PB:</span>
+          <span id="pb-value" class="font-semibold text-main">--</span>
+          <span>wpm</span>
+        </div>
+
+        <button
+          id="sound-toggle"
+          type="button"
+          class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg panel-bg text-sub hover:text-[var(--text)] transition-colors focus:outline-none"
+          title="Toggle keystroke sounds"
+          aria-pressed="false"
+        >
+          <svg id="sound-icon-on" class="w-3.5 h-3.5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg id="sound-icon-off" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+          <span id="sound-label">muted</span>
+        </button>
+
+        <label class="sr-only" for="theme-select">Theme</label>
+        <select
+          id="theme-select"
+          class="px-3 py-1.5 rounded-lg panel-bg text-sub hover:text-[var(--text)] focus:outline-none cursor-pointer transition-colors"
+          aria-label="Select theme"
+        >
+          <option value="serika-dark">serika dark</option>
+          <option value="dracula">dracula</option>
+          <option value="nord">nord</option>
+          <option value="light">light</option>
+        </select>
+      </div>
+    </header>
+
+    <!-- Mode Toolbar -->
+    <nav
+      id="mode-toolbar"
+      class="mx-auto mb-10 flex flex-wrap items-center justify-center gap-x-2 gap-y-2 px-4 py-2 rounded-xl panel-bg text-xs sm:text-sm select-none"
+      aria-label="Test configuration"
+    >
+      <!-- Modifiers -->
+      <div class="flex items-center gap-1">
+        <button id="toggle-punctuation" type="button" class="mode-btn px-2.5 py-1 rounded-md" data-modifier="punctuation">
+          @ punctuation
+        </button>
+        <button id="toggle-numbers" type="button" class="mode-btn px-2.5 py-1 rounded-md" data-modifier="numbers">
+          # numbers
+        </button>
+      </div>
+
+      <span class="hidden sm:inline-block w-px h-4 bg-current opacity-20 mx-1"></span>
+
+      <!-- Primary Modes -->
+      <div class="flex items-center gap-1">
+        <button type="button" class="mode-btn active px-2.5 py-1 rounded-md" data-mode="time">
+          time
+        </button>
+        <button type="button" class="mode-btn px-2.5 py-1 rounded-md" data-mode="words">
+          words
+        </button>
+      </div>
+
+      <span class="hidden sm:inline-block w-px h-4 bg-current opacity-20 mx-1"></span>
+
+      <!-- Sub Options (populated dynamically by JS) -->
+      <div id="mode-options" class="flex items-center gap-1"></div>
+    </nav>
+
+    <!-- Main Test Stage -->
+    <main class="flex-1 flex flex-col justify-center">
+      <!-- Live Typing View -->
+      <section id="test-section" class="w-full">
+        <!-- Live Counters -->
+        <div class="flex items-baseline justify-between mb-4 min-h-[2.25rem]">
+          <div class="flex items-baseline gap-6">
+            <div id="live-counter" class="text-2xl sm:text-3xl font-semibold text-main tabular-nums">
+              30
+            </div>
+            <div id="live-stats" class="flex items-center gap-4 text-sm text-sub opacity-0 transition-opacity duration-200 tabular-nums">
+              <span><strong id="live-wpm" class="font-medium text-[var(--text)]">0</strong> wpm</span>
+              <span><strong id="live-acc" class="font-medium text-[var(--text)]">100%</strong> acc</span>
+            </div>
+          </div>
+          <div class="text-xs text-sub hidden sm:block">
+            <span id="caps-warning" class="hidden text-main font-semibold mr-3">⇪ CAPS LOCK</span>
+            <span id="active-mode-label">time 30</span>
+          </div>
+        </div>
+
+        <!-- Typing Box -->
+        <div
+          id="typing-wrapper"
+          class="relative w-full rounded-xl cursor-text select-none py-3"
+        >
+          <input
+            id="input-field"
+            type="text"
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="off"
+            spellcheck="false"
+            aria-label="Typing test input"
+          />
+
+          <div
+            id="words-viewport"
+            class="relative overflow-hidden max-h-[9.5rem] sm:max-h-[10.5rem]"
+          >
+            <div id="caret" class="blinking"></div>
+            <div
+              id="words-container"
+              class="relative text-2xl sm:text-[1.75rem] leading-[1.75] tracking-[0.02em] break-words"
+              aria-live="off"
+            ></div>
+          </div>
+
+          <!-- Focus / Blur Overlay -->
+          <div
+            id="focus-prompt"
+            class="absolute inset-0 flex items-center justify-center z-20"
+          >
+            <div class="flex items-center gap-2 px-4 py-2 rounded-lg panel-bg text-sm text-[var(--text)] shadow-lg border border-sub">
+              <svg class="w-4 h-4 text-main" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 11l3 3L22 4"></path>
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+              </svg>
+              <span>Click here or start typing to focus</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Restart Button -->
+        <div class="mt-8 flex items-center justify-center">
+          <button
+            id="reset-btn"
+            type="button"
+            class="p-2.5 rounded-lg text-sub hover:text-[var(--text)] hover:bg-[var(--bg-sub)] transition-colors focus:outline-none focus:ring-2 focus:ring-[var(--main)]/40"
+            title="Restart test (Esc or Tab + Enter)"
+            aria-label="Restart test"
+          >
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+              <path d="M3 3v5h5"></path>
+            </svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- Detailed Results Screen -->
+      <section id="results-section" class="hidden w-full fade-up" aria-live="polite">
+        <div class="panel-bg rounded-2xl p-6 sm:p-8 border border-sub">
+          <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+            <div>
+              <p class="text-xs uppercase tracking-[0.2em] text-sub mb-1">Test Complete</p>
+              <h2 class="text-xl font-sans font-semibold flex items-center gap-2.5">
+                <span id="res-mode-label">time 30</span>
+                <span
+                  id="res-new-pb"
+                  class="hidden text-[11px] font-mono font-semibold px-2 py-0.5 rounded-full bg-main"
+                >
+                  NEW PB
+                </span>
+              </h2>
+            </div>
+            <button
+              id="res-restart-btn"
+              type="button"
+              class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-main font-semibold text-sm hover:opacity-90 transition-opacity focus:outline-none"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+                <path d="M3 3v5h5"></path>
+              </svg>
+              Next Test
+            </button>
+          </div>
+
+          <!-- Primary Big Metrics -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 mb-8">
+            <div>
+              <p class="text-xs text-sub uppercase tracking-wider mb-1">wpm</p>
+              <p id="res-wpm" class="text-5xl sm:text-6xl font-bold text-main tabular-nums leading-none">0</p>
+            </div>
+            <div>
+              <p class="text-xs text-sub uppercase tracking-wider mb-1">acc</p>
+              <p id="res-acc" class="text-5xl sm:text-6xl font-bold text-main tabular-nums leading-none">0%</p>
+            </div>
+            <div>
+              <p class="text-xs text-sub uppercase tracking-wider mb-1">raw</p>
+              <p id="res-raw" class="text-3xl sm:text-4xl font-semibold tabular-nums leading-none mt-2">0</p>
+            </div>
+            <div>
+              <p class="text-xs text-sub uppercase tracking-wider mb-1">consistency</p>
+              <p id="res-consistency" class="text-3xl sm:text-4xl font-semibold tabular-nums leading-none mt-2">0%</p>
+            </div>
+          </div>
+
+          <!-- Secondary Breakdown -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-sub text-sm">
+            <div>
+              <p class="text-xs text-sub mb-1">characters</p>
+              <p id="res-chars" class="font-medium tabular-nums" title="correct / incorrect / extra">0 / 0 / 0</p>
+              <p class="text-[10px] text-sub">correct / incorrect / extra</p>
+            </div>
+            <div>
+              <p class="text-xs text-sub mb-1">time</p>
+              <p id="res-time" class="font-medium tabular-nums">30s</p>
+            </div>
+            <div>
+              <p class="text-xs text-sub mb-1">modifiers</p>
+              <p id="res-modifiers" class="font-medium">none</p>
+            </div>
+            <div>
+              <p class="text-xs text-sub mb-1">personal best</p>
+              <p id="res-pb" class="font-medium text-main tabular-nums">-- wpm</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer / Keyboard Shortcut Hints -->
+    <footer class="mt-10 pt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-sub">
+      <span>
+        <kbd class="px-1.5 py-0.5 rounded panel-bg text-[var(--text)]">tab</kbd>
+        +
+        <kbd class="px-1.5 py-0.5 rounded panel-bg text-[var(--text)]">enter</kbd>
+        - restart test
+      </span>
+      <span>
+        <kbd class="px-1.5 py-0.5 rounded panel-bg text-[var(--text)]">esc</kbd>
+        - quick restart
+      </span>
+      <span>
+        <kbd class="px-1.5 py-0.5 rounded panel-bg text-[var(--text)]">backspace</kbd>
+        - undo letter
+      </span>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
