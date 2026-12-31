@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="serika-dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Type Master — Monkeytype Clone</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root,
+    [data-theme="serika-dark"] {
+      --bg: #323437;
+      --surface: #2c2e31;
+      --text: #d1d0c5;
+      --muted: #646669;
+      --accent: #e2b714;
+      --correct: #d1d0c5;
+      --incorrect: #ca4754;
+    }
+    [data-theme="dracula"] {
+      --bg: #282a36;
+      --surface: #21222c;
+      --text: #f8f8f2;
+      --muted: #6272a4;
+      --accent: #bd93f9;
+      --correct: #50fa7b;
+      --incorrect: #ff5555;
+    }
+    [data-theme="nord"] {
+      --bg: #2e3440;
+      --surface: #242933;
+      --text: #eceff4;
+      --muted: #616e88;
+      --accent: #88c0d0;
+      --correct: #a3be8c;
+      --incorrect: #bf616a;
+    }
+    [data-theme="light"] {
+      --bg: #f8fafc;
+      --surface: #e2e8f0;
+      --text: #0f172a;
+      --muted: #94a3b8;
+      --accent: #2563eb;
+      --correct: #16a34a;
+      --incorrect: #dc2626;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, monospace;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    .surface-box {
+      background-color: var(--surface);
+    }
+
+    .accent-text {
+      color: var(--accent);
+    }
+
+    .muted-text {
+      color: var(--muted);
+    }
+
+    .letter {
+      position: relative;
+      color: var(--muted);
+      transition: color 0.08s ease;
+    }
+
+    .letter.correct {
+      color: var(--correct);
+    }
+
+    .letter.incorrect {
+      color: var(--incorrect);
+      text-decoration: underline;
+      text-decoration-color: var(--incorrect);
+    }
+
+    /* Smooth blinking vertical caret on .current */
+    .letter.current::before {
+      content: "";
+      position: absolute;
+      left: -1px;
+      top: 0.12em;
+      bottom: 0.12em;
+      width: 2.5px;
+      background-color: var(--accent);
+      border-radius: 2px;
+      animation: caretBlink 1s ease-in-out infinite;
+    }
+
+    @keyframes caretBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.15; }
+    }
+
+    .mode-btn.active {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .typing-blurred {
+      filter: blur(4px);
+      opacity: 0.55;
+      transition: filter 0.2s, opacity 0.2s;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between px-4 py-6 md:px-10">
+  <!-- Top Bar -->
+  <header class="max-w-5xl w-full mx-auto flex flex-wrap items-center justify-between gap-4">
+    <div class="flex items-center gap-3">
+      <span class="text-2xl font-bold accent-text tracking-tight">⌨ Type Master</span>
+      <span id="pb-badge" class="text-xs px-2.5 py-1 rounded-full surface-box muted-text">
+        PB: -- WPM
+      </span>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-3 text-sm">
+      <button id="sound-toggle-btn" type="button" class="px-3 py-1.5 rounded-lg surface-box hover:opacity-85 transition" title="Toggle keystroke sound">
+        🔊 Sound: On
+      </button>
+
+      <label for="theme-select" class="sr-only">Select Theme</label>
+      <select id="theme-select" class="px-3 py-1.5 rounded-lg surface-box outline-none cursor-pointer">
+        <option value="serika-dark">Serika Dark</option>
+        <option value="dracula">Dracula</option>
+        <option value="nord">Nord</option>
+        <option value="light">Light</option>
+      </select>
+    </div>
+  </header>
+
+  <!-- Mode & Modifier Bar -->
+  <main class="max-w-5xl w-full mx-auto my-auto py-8 flex flex-col gap-6">
+    <section class="surface-box rounded-xl px-4 py-2.5 flex flex-wrap items-center justify-center gap-3 text-xs md:text-sm">
+      <div class="flex items-center gap-2">
+        <button type="button" class="mode-btn px-2 py-1 rounded" data-modifier="punctuation">@ punctuation</button>
+        <button type="button" class="mode-btn px-2 py-1 rounded" data-modifier="numbers"># numbers</button>
+      </div>
+
+      <span class="muted-text">|</span>
+
+      <div class="flex items-center gap-2">
+        <button type="button" class="mode-btn active px-2 py-1 rounded" data-mode="time">time</button>
+        <button type="button" class="mode-btn px-2 py-1 rounded" data-mode="words">words</button>
+      </div>
+
+      <span class="muted-text">|</span>
+
+      <div id="submode-options" class="flex items-center gap-2">
+        <!-- Populated dynamically for time (15/30/60/120) or words (10/25/50/100) -->
+      </div>
+    </section>
+
+    <!-- Live Timer / Progress & Typing Container -->
+    <section id="test-section" class="flex flex-col gap-4">
+      <div class="flex items-center justify-between text-xl font-bold accent-text px-1">
+        <span id="live-counter">30</span>
+        <span id="live-wpm" class="text-sm muted-text font-normal">0 WPM</span>
+      </div>
+
+      <div id="typing-wrapper" class="relative surface-box rounded-2xl p-6 md:p-8 cursor-text min-h-[160px] flex items-center">
+        <div id="words-container" class="text-xl md:text-2xl leading-relaxed tracking-wide select-none break-words w-full"></div>
+
+        <div id="blur-overlay" class="hidden absolute inset-0 flex items-center justify-center rounded-2xl pointer-events-none">
+          <span class="px-4 py-2 rounded-lg bg-black/70 text-white text-sm font-sans">
+            Click here or press any key to focus
+          </span>
+        </div>
+
+        <!-- Hidden / Accessible Input Field -->
+        <input
+          type="text"
+          id="input-field"
+          class="opacity-0 absolute inset-0 w-full h-full cursor-text"
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="off"
+          spellcheck="false"
+          aria-label="Typing input field"
+        />
+      </div>
+
+      <div class="flex items-center justify-center gap-4 pt-2">
+        <button id="reset-btn" type="button" class="px-5 py-2 rounded-lg surface-box hover:opacity-85 transition text-sm font-semibold">
+          ↻ Restart Test
+        </button>
+      </div>
+    </section>
+
+    <!-- Detailed Results Screen -->
+    <section id="results-section" class="hidden surface-box rounded-2xl p-6 md:p-8 flex flex-col gap-6">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <p class="text-xs uppercase tracking-widest muted-text">Test Complete</p>
+          <h2 class="text-3xl font-bold accent-text"><span id="res-net-wpm">0</span> WPM</h2>
+        </div>
+        <div id="new-pb-banner" class="hidden px-3 py-1 rounded-full text-xs font-bold bg-yellow-500/20 accent-text">
+          🏆 New Personal Best!
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="p-4 rounded-xl bg-black/15">
+          <div class="text-xs muted-text">Accuracy</div>
+          <div id="res-accuracy" class="text-2xl font-bold">0%</div>
+        </div>
+        <div class="p-4 rounded-xl bg-black/15">
+          <div class="text-xs muted-text">Raw WPM</div>
+          <div id="res-raw-wpm" class="text-2xl font-bold">0</div>
+        </div>
+        <div class="p-4 rounded-xl bg-black/15">
+          <div class="text-xs muted-text">Consistency</div>
+          <div id="res-consistency" class="text-2xl font-bold">0%</div>
+        </div>
+        <div class="p-4 rounded-xl bg-black/15">
+          <div class="text-xs muted-text">Characters (C / I / E)</div>
+          <div id="res-chars" class="text-lg font-bold">0 / 0 / 0</div>
+        </div>
+      </div>
+
+      <div class="flex justify-center">
+        <button id="results-restart-btn" type="button" class="px-6 py-2.5 rounded-lg font-semibold text-black" style="background-color: var(--accent);">
+          Next Test (Esc)
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="max-w-5xl w-full mx-auto text-center text-xs muted-text">
+    Shortcuts: <kbd class="px-1.5 py-0.5 rounded surface-box">Esc</kbd> or <kbd class="px-1.5 py-0.5 rounded surface-box">Tab</kbd> + <kbd class="px-1.5 py-0.5 rounded surface-box">Enter</kbd> to restart
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
