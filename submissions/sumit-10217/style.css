@@ -1,0 +1,176 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Courier New", Courier, monospace;
+  background-color: #18181b;
+  color: #e4e4e7;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+}
+
+.container {
+  width: 100%;
+  max-width: 720px;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.mode-group {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.mode-btn {
+  background: transparent;
+  color: #71717a;
+  border: 1px solid #3f3f46;
+  padding: 0.35rem 0.75rem;
+  border-radius: 6px;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.mode-btn.active {
+  color: #facc15;
+  border-color: #facc15;
+}
+
+.timer {
+  font-size: 1.25rem;
+  font-weight: bold;
+  color: #facc15;
+}
+
+.typing-area {
+  background-color: #27272a;
+  padding: 1.5rem;
+  border-radius: 8px;
+  border: 2px solid transparent;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  transition:
+    opacity 0.2s,
+    border-color 0.2s;
+}
+
+.typing-area.focused {
+  border-color: #facc15;
+}
+
+.typing-area.blurred {
+  opacity: 0.5;
+}
+
+.words-container {
+  font-size: 1.5rem;
+  line-height: 1.6;
+  letter-spacing: 0.05em;
+  word-wrap: break-word;
+}
+
+/* Letter states */
+.letter {
+  color: #71717a;
+}
+
+.letter.correct {
+  color: #4ade80;
+}
+
+.letter.incorrect {
+  color: #f87171;
+  background-color: rgba(248, 113, 113, 0.15);
+}
+
+.letter.current {
+  border-bottom: 2px solid #facc15;
+}
+
+.input-field {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  font-family: inherit;
+  background-color: #18181b;
+  color: #e4e4e7;
+  border: 1px solid #3f3f46;
+  border-radius: 6px;
+  outline: none;
+}
+
+.input-field:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.stats {
+  display: flex;
+  gap: 2.5rem;
+  background-color: #27272a;
+  padding: 1.25rem 1.5rem;
+  border-radius: 8px;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.stat-label {
+  font-size: 0.85rem;
+  color: #a1a1aa;
+}
+
+.stat-value {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #facc15;
+}
+
+.hidden {
+  display: none;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.reset-btn {
+  background-color: #3f3f46;
+  color: #e4e4e7;
+  border: none;
+  padding: 0.6rem 1.25rem;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.reset-btn:hover {
+  background-color: #52525b;
+}

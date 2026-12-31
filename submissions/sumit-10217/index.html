@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Type Master</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="header">
+        <h1>Type Master</h1>
+        <div class="controls">
+          <div class="mode-group">
+            <button class="mode-btn" data-time="15">15s</button>
+            <button class="mode-btn active" data-time="30">30s</button>
+            <button class="mode-btn" data-time="60">60s</button>
+          </div>
+          <div id="timer" class="timer">30s</div>
+        </div>
+      </header>
+
+      <section id="typing-area" class="typing-area">
+        <div id="words-container" class="words-container"></div>
+        <input
+          type="text"
+          id="input-field"
+          class="input-field"
+          autocomplete="off"
+          autocapitalize="off"
+          autocorrect="off"
+          spellcheck="false"
+          placeholder="Start typing here..."
+        />
+      </section>
+
+      <section id="stats" class="stats hidden">
+        <div class="stat-item">
+          <span class="stat-label">WPM</span>
+          <span id="wpm-value" class="stat-value">0</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Accuracy</span>
+          <span id="accuracy-value" class="stat-value">0%</span>
+        </div>
+      </section>
+
+      <div class="actions">
+        <button id="reset-btn" class="reset-btn">Reset</button>
+      </div>
+    </main>
+
+    <script src="style.js"></script>
+  </body>
+</html>
