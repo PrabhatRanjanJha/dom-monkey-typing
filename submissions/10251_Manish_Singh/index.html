@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f4ef">
+  <title>Monkey Typing · Practice</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Monkey Typing home"><span class="brand-mark" aria-hidden="true">m</span><span>monkey<span class="brand-light">typing</span></span></a>
+      <span class="student">10251 <span aria-hidden="true">·</span> Manish Singh</span>
+    </header>
+
+    <section class="practice" aria-labelledby="page-title">
+      <p class="eyebrow">A little practice goes a long way</p>
+      <h1 id="page-title">Find your <span>flow.</span></h1>
+      <p class="intro">Type the words below at your own pace. Your 60-second session starts with the first key.</p>
+
+      <div class="stats" aria-label="Your session stats">
+        <div class="stat"><span class="stat-label">Time</span><strong id="time">60</strong><span class="stat-unit">sec</span></div>
+        <div class="stat"><span class="stat-label">Speed</span><strong id="wpm">0</strong><span class="stat-unit">wpm</span></div>
+        <div class="stat"><span class="stat-label">Accuracy</span><strong id="accuracy">100</strong><span class="stat-unit">%</span></div>
+      </div>
+
+      <div class="typing-card">
+        <div class="card-top"><span><i class="status-dot" aria-hidden="true"></i><span id="status">Ready when you are</span></span><button id="restart" class="reset-button" type="button">Start over <span aria-hidden="true">↻</span></button></div>
+        <div id="words" class="word-display" aria-hidden="true"></div>
+        <label class="sr-only" for="typing-input">Type the words shown above</label>
+        <input id="typing-input" class="typing-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Click here and start typing…" aria-describedby="typing-help">
+        <p id="typing-help" class="input-hint">Keep going — the next word is ready when you are.</p>
+      </div>
+      <p class="note">No pressure. Just you, the keys, and a minute to focus.</p>
+    </section>
+
+    <footer><span>Monkey Typing</span><span>Made for practice, one word at a time.</span></footer>
+  </main>
+</body>
+</html>
