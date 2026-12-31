@@ -1,0 +1,160 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Type Master</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header>
+            <h1>⌨ Type Master</h1>
+
+            <div class="settings">
+                <select id="theme">
+                    <option value="dark">Serika Dark</option>
+                    <option value="dracula">Dracula</option>
+                    <option value="nord">Nord</option>
+                    <option value="light">Light</option>
+                </select>
+
+                <button id="sound-btn">Sound: OFF</button>
+            </div>
+        </header>
+
+        <h2>Test your typing speed</h2>
+
+        <div class="modes">
+
+            <div>
+                <p>Time Mode</p>
+                <button class="mode-btn active" data-mode="time" data-value="15">15s</button>
+                <button class="mode-btn" data-mode="time" data-value="30">30s</button>
+                <button class="mode-btn" data-mode="time" data-value="60">60s</button>
+                <button class="mode-btn" data-mode="time" data-value="120">120s</button>
+            </div>
+
+            <div>
+                <p>Words Mode</p>
+                <button class="mode-btn" data-mode="words" data-value="10">10</button>
+                <button class="mode-btn" data-mode="words" data-value="25">25</button>
+                <button class="mode-btn" data-mode="words" data-value="50">50</button>
+                <button class="mode-btn" data-mode="words" data-value="100">100</button>
+            </div>
+
+        </div>
+
+        <div class="modifiers">
+            <label>
+                <input type="checkbox" id="punctuation">
+                Punctuation
+            </label>
+
+            <label>
+                <input type="checkbox" id="numbers">
+                Numbers
+            </label>
+        </div>
+
+        <div class="stats">
+            <div>
+                <span id="timer">15</span>
+                <small>TIME</small>
+            </div>
+
+            <div>
+                <span id="wpm">0</span>
+                <small>WPM</small>
+            </div>
+
+            <div>
+                <span id="accuracy">100%</span>
+                <small>ACCURACY</small>
+            </div>
+        </div>
+
+        <div class="typing-box" id="typing-box">
+
+            <div id="text-display"></div>
+
+            <input
+                type="text"
+                id="input-field"
+                autocomplete="off"
+                autocapitalize="off"
+                spellcheck="false"
+                placeholder="Click here and start typing..."
+            >
+
+        </div>
+
+        <button id="reset-btn">↻ Restart Test</button>
+
+        <p class="shortcuts">
+            TAB + ENTER or ESC to restart
+        </p>
+
+        <div id="results" class="results hidden">
+
+            <h2>Test Results</h2>
+
+            <div class="result-grid">
+
+                <div>
+                    <span id="raw-wpm">0</span>
+                    <small>Raw WPM</small>
+                </div>
+
+                <div>
+                    <span id="net-wpm">0</span>
+                    <small>Net WPM</small>
+                </div>
+
+                <div>
+                    <span id="final-accuracy">0%</span>
+                    <small>Accuracy</small>
+                </div>
+
+                <div>
+                    <span id="consistency">0%</span>
+                    <small>Consistency</small>
+                </div>
+
+                <div>
+                    <span id="correct-count">0</span>
+                    <small>Correct Characters</small>
+                </div>
+
+                <div>
+                    <span id="incorrect-count">0</span>
+                    <small>Incorrect Characters</small>
+                </div>
+
+                <div>
+                    <span id="extra-count">0</span>
+                    <small>Extra Characters</small>
+                </div>
+
+            </div>
+
+            <h3 id="personal-best">Personal Best: 0 WPM</h3>
+
+            <button id="result-reset">Try Again</button>
+
+        </div>
+
+        <footer>
+            Made with HTML, CSS and JavaScript
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
