@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Monkey Typing | Garv Mehta</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">m_</span> monkey typing</a><span class="header-note">A LITTLE PRACTICE, EVERY DAY.</span></header>
+    <section class="intro"><p class="eyebrow">FIND YOUR FLOW</p><h1>Small keys. Steady progress.</h1><p>Set your time, take a breath, and start typing.</p></section>
+
+    <section class="test-panel" aria-labelledby="test-heading">
+      <div class="toolbar"><h2 id="test-heading">Typing practice</h2><div class="duration-control"><label for="duration">Time</label><select id="duration"><option value="15">15 seconds</option><option value="30" selected>30 seconds</option><option value="60">60 seconds</option></select></div></div>
+      <div class="metrics" aria-label="Live typing statistics">
+        <div><p>TIME LEFT</p><strong><span id="time-left">30</span><small>s</small></strong></div>
+        <div><p>SPEED</p><strong><span id="wpm">0</span><small> wpm</small></strong></div>
+        <div><p>ACCURACY</p><strong><span id="accuracy">100</span><small>%</small></strong></div>
+        <div><p>BEST <span id="best-duration">30S</span></p><strong><span id="best-wpm">0</span><small> wpm</small></strong></div>
+      </div>
+
+      <div class="passage-wrap"><p class="passage-label">COPY THE WORDS BELOW</p><div id="passage" class="passage" aria-hidden="true"></div><p id="accessible-passage" class="sr-only"></p></div>
+      <label class="input-label" for="typing-input">Your typing</label>
+      <textarea id="typing-input" rows="3" placeholder="Start typing here to begin…" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" aria-describedby="typing-help accessible-passage"></textarea>
+      <div class="test-footer"><p id="typing-help">The timer starts with your first character. Backspace is allowed.</p><button id="restart" type="button"><span aria-hidden="true">↻</span> Restart test</button></div>
+      <p id="status" class="status" role="status">Ready when you are.</p>
+    </section>
+
+    <section id="results" class="results" aria-labelledby="results-heading" hidden>
+      <div><p class="eyebrow">ONE SESSION STRONGER</p><h2 id="results-heading" tabindex="-1">Test complete.</h2><p id="result-summary"></p></div>
+      <button id="try-again" type="button">Try again <span aria-hidden="true">→</span></button>
+    </section>
+
+    <section class="tips" aria-label="Practice tips"><div><span>01</span><p><strong>Accuracy first.</strong><br>Let speed follow good habits.</p></div><div><span>02</span><p><strong>Keep a steady rhythm.</strong><br>Relax your hands and shoulders.</p></div><div><span>03</span><p><strong>Come back tomorrow.</strong><br>A little practice goes a long way.</p></div></section>
+    <footer><span>DOM PRACTICE / MONKEY TYPING</span><span>Garv Mehta · 10627</span></footer>
+  </main>
+</body>
+</html>
