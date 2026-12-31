@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Type Master</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Type Master</h1>
+  <nav>
+    <div><button id="punctuation">punctuation</button> <button id="numbers">numbers</button></div>
+    <div><button class="mode" data-mode="time">time</button> <button class="mode" data-mode="words">words</button></div>
+    <div id="amounts"></div>
+  </nav>
+  <p id="timer"></p>
+  <div id="word-container"></div>
+  <input id="input-field" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="start typing...">
+  <button id="reset-button">Reset</button> <button id="mute">Sound: on</button>
+  <p>Esc or Tab + Enter to restart</p>
+  <div id="stats"></div>
+  <p id="best"></p>
+  <script src="script.js"></script>
+</body>
+</html>
