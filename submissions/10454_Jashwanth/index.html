@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="amber">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="TypeFlow — A minimal, distraction-free typing speed test inspired by modern developer tools.">
+    <title>TypeFlow — Typing Speed Test</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+    <div class="app-shell">
+
+        <!-- Navigation Bar -->
+        <header class="navbar">
+            <button class="brand" type="button" data-nav="test" aria-label="TypeFlow home">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 7h16"/>
+                        <path d="M12 7v11"/>
+                        <path d="M9 18h6"/>
+                    </svg>
+                </span>
+                <span class="brand-name">typeflow</span>
+            </button>
+
+            <nav class="nav-links" aria-label="Primary navigation">
+                <button class="nav-link" type="button" data-nav="home">Home</button>
+                <button class="nav-link active" type="button" data-nav="test">Typing Test</button>
+                <button class="nav-link" type="button" data-nav="leaderboard">Leaderboard</button>
+                <button class="nav-link" type="button" data-nav="statistics">Statistics</button>
+                <button class="nav-link" type="button" data-nav="settings">Settings</button>
+            </nav>
+
+            <div class="nav-actions">
+                <button class="icon-btn" id="themeToggleBtn" type="button" aria-label="Toggle light and dark theme" title="Toggle theme">
+                    <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="4"/>
+                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+                    </svg>
+                    <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                    </svg>
+                </button>
+                <button class="mobile-menu-btn icon-btn" id="mobileMenuBtn" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <path d="M4 7h16M4 12h16M4 17h16"/>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Views -->
+        <main class="main-content">
+
+            <!-- HOME VIEW -->
+            <section class="view" id="view-home" data-view="home" hidden>
+                <div class="hero">
+                    <span class="eyebrow">PRECISION TYPING WORKSPACE</span>
+                    <h1>Type with focus.<br>Measure what matters.</h1>
+                    <p class="hero-copy">
+                        A minimal, distraction-free typing speed test designed for developers, writers, and speed enthusiasts. Start instantly, track real accuracy, and analyze your progress locally.
+                    </p>
+                    <div class="hero-actions">
+                        <button class="btn btn-primary" type="button" data-nav="test">Start Typing Test</button>
+                        <button class="btn btn-secondary" type="button" data-nav="statistics">View Statistics</button>
+                    </div>
+                </div>
+
+                <div class="home-stats-strip">
+                    <div class="metric-box">
+                        <span class="metric-label">PERSONAL BEST</span>
+                        <span class="metric-value accent" id="homeBestWpm">0 <small>WPM</small></span>
+                    </div>
+                    <div class="metric-box">
+                        <span class="metric-label">TESTS COMPLETED</span>
+                        <span class="metric-value" id="homeTotalTests">0</span>
+                    </div>
+                    <div class="metric-box">
+                        <span class="metric-label">AVERAGE ACCURACY</span>
+                        <span class="metric-value" id="homeAvgAccuracy">—</span>
+                    </div>
+                </div>
+
+                <div class="feature-grid">
+                    <article class="feature-card">
+                        <h3>Real-time validation</h3>
+                        <p>Character-by-character feedback with optional smooth caret, automatic line scrolling, and zero-latency keystroke tracking.</p>
+                    </article>
+                    <article class="feature-card">
+                        <h3>Flexible test modes</h3>
+                        <p>Switch between timed sprints or word counts across Easy, Medium, and Hard difficulty with words, sentences, punctuation, numbers, or mixed text.</p>
+                    </article>
+                    <article class="feature-card">
+                        <h3>Honest analytics</h3>
+                        <p>Standard 5-character WPM, true keystroke accuracy including corrected mistakes, consistency score, and WPM-over-time charts saved in LocalStorage.</p>
+                    </article>
+                </div>
+            </section>
+
+            <!-- TYPING TEST VIEW (Default Active) -->
+            <section class="view active" id="view-test" data-view="test">
+
+                <!-- Configuration Toolbar -->
+                <div class="config-bar" id="configBar" aria-label="Test configuration">
+                    <div class="config-group" role="group" aria-label="Test mode">
+                        <button class="config-btn active" type="button" data-mode="time">time</button>
+                        <button class="config-btn" type="button" data-mode="words">words</button>
+                    </div>
+
+                    <span class="config-divider" aria-hidden="true"></span>
+
+                    <div class="config-group" id="amountOptions" role="group" aria-label="Test amount">
+                        <!-- Dynamically populated for time or words -->
+                    </div>
+
+                    <span class="config-divider" aria-hidden="true"></span>
+
+                    <div class="config-group" id="difficultyOptions" role="group" aria-label="Difficulty">
+                        <button class="config-btn active" type="button" data-difficulty="easy">easy</button>
+                        <button class="config-btn" type="button" data-difficulty="medium">medium</button>
+                        <button class="config-btn" type="button" data-difficulty="hard">hard</button>
+                    </div>
+
+                    <span class="config-divider" aria-hidden="true"></span>
+
+                    <div class="config-group" id="textModeOptions" role="group" aria-label="Text mode">
+                        <button class="config-btn active" type="button" data-textmode="words">words</button>
+                        <button class="config-btn" type="button" data-textmode="sentences">sentences</button>
+                        <button class="config-btn" type="button" data-textmode="punctuation">punctuation</button>
+                        <button class="config-btn" type="button" data-textmode="numbers">numbers</button>
+                        <button class="config-btn" type="button" data-textmode="mixed">mixed</button>
+                    </div>
+                </div>
+
+                <!-- Typing Stage -->
+                <div class="typing-stage" id="typingStage">
+
+                    <!-- Live Statistics -->
+                    <div class="live-stats" id="liveStats" aria-live="polite">
+                        <div class="live-stat primary-stat">
+                            <span class="live-stat-value" id="liveProgress">30</span>
+                            <span class="live-stat-label" id="liveProgressLabel">TIME LEFT</span>
+                        </div>
+                        <div class="live-stat">
+                            <span class="live-stat-value" id="liveWpm">0</span>
+                            <span class="live-stat-label">WPM</span>
+                        </div>
+                        <div class="live-stat">
+                            <span class="live-stat-value" id="liveAccuracy">100%</span>
+                            <span class="live-stat-label">ACCURACY</span>
+                        </div>
+                        <div class="live-stat">
+                            <span class="live-stat-value stat-correct" id="liveCorrect">0</span>
+                            <span class="live-stat-label">CORRECT</span>
+                        </div>
+                        <div class="live-stat">
+                            <span class="live-stat-value stat-incorrect" id="liveIncorrect">0</span>
+                            <span class="live-stat-label">ERRORS</span>
+                        </div>
+                        <div class="live-stat">
+                            <span class="live-stat-value" id="liveTotal">0</span>
+                            <span class="live-stat-label">TYPED</span>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Text Viewport -->
+                    <div class="typing-viewport" id="typingViewport" tabindex="0" role="application" aria-label="Typing area. Click or start typing to begin.">
+                        <input
+                            id="typingInput"
+                            class="hidden-input"
+                            type="text"
+                            autocomplete="off"
+                            autocorrect="off"
+                            autocapitalize="off"
+                            spellcheck="false"
+                            aria-label="Typing input"
+                        >
+
+                        <div class="words-scroller" id="wordsScroller">
+                            <div class="smooth-caret" id="smoothCaret" aria-hidden="true"></div>
+                            <div class="text-stream" id="textStream"></div>
+                        </div>
+
+                        <div class="focus-overlay" id="focusOverlay" hidden>
+                            <span>Click here or press any key to focus</span>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Action & Hints -->
+                    <div class="stage-footer">
+                        <div class="stage-actions">
+                            <button class="icon-text-btn" id="restartBtn" type="button" title="Restart test">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+                                    <path d="M3 3v5h5"/>
+                                </svg>
+                                <span>Restart</span>
+                            </button>
+                            <button class="icon-text-btn" id="newPromptBtn" type="button" title="Generate new text">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M16 3h5v5"/>
+                                    <path d="M4 20L21 3"/>
+                                    <path d="M21 16v5h-5"/>
+                                    <path d="M15 15l6 6"/>
+                                    <path d="M4 4l5 5"/>
+                                </svg>
+                                <span>New text</span>
+                            </button>
+                        </div>
+
+                        <div class="shortcut-hints">
+                            <span><kbd id="restartShortcutHint">tab</kbd> + <kbd>enter</kbd> restart</span>
+                            <span><kbd>esc</kbd> reset</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Results Dashboard -->
+                <div class="results-panel" id="resultsPanel" hidden>
+                    <div class="results-header">
+                        <div class="results-primary">
+                            <div class="result-big">
+                                <span class="result-big-label">wpm</span>
+                                <span class="result-big-value accent" id="resWpm">0</span>
+                            </div>
+                            <div class="result-big">
+                                <span class="result-big-label">acc</span>
+                                <span class="result-big-value" id="resAccuracy">0%</span>
+                            </div>
+                        </div>
+
+                        <div class="results-chart-card">
+                            <div class="chart-header">
+                                <span class="chart-title">WPM Over Time</span>
+                                <div class="chart-legend">
+                                    <span class="legend-item"><i class="dot dot-wpm"></i>WPM</span>
+                                    <span class="legend-item"><i class="dot dot-raw"></i>Raw</span>
+                                    <span class="legend-item"><i class="dot dot-err"></i>Errors</span>
+                                </div>
+                            </div>
+                            <div class="canvas-wrap">
+                                <canvas id="resultsChart" aria-label="WPM over time chart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="results-metrics">
+                        <div class="res-metric">
+                            <span class="res-label">correct</span>
+                            <span class="res-value stat-correct" id="resCorrect">0</span>
+                        </div>
+                        <div class="res-metric">
+                            <span class="res-label">incorrect</span>
+                            <span class="res-value stat-incorrect" id="resIncorrect">0</span>
+                        </div>
+                        <div class="res-metric">
+                            <span class="res-label">words typed</span>
+                            <span class="res-value" id="resWords">0</span>
+                        </div>
+                        <div class="res-metric">
+                            <span class="res-label">duration</span>
+                            <span class="res-value" id="resDuration">0s</span>
+                        </div>
+                        <div class="res-metric">
+                            <span class="res-label">consistency</span>
+                            <span class="res-value" id="resConsistency">0%</span>
+                        </div>
+                        <div class="res-metric">
+                            <span class="res-label">config</span>
+                            <span class="res-value res-value-sm" id="resConfig">—</span>
+                        </div>
+                    </div>
+
+                    <div class="results-actions">
+                        <button class="btn btn-primary" id="resTryAgainBtn" type="button">Try Again</button>
+                        <button class="btn btn-secondary" id="resNewTestBtn" type="button">New Test</button>
+                        <button class="btn btn-ghost" id="resCopyBtn" type="button">Copy Results</button>
+                        <button class="btn btn-ghost" id="resStatsBtn" type="button">View Statistics</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- LEADERBOARD VIEW -->
+            <section class="view" id="view-leaderboard" data-view="leaderboard" hidden>
+                <div class="page-header">
+                    <div>
+                        <span class="eyebrow">RANKINGS</span>
+                        <h2>Leaderboard</h2>
+                        <p class="page-subtitle">Sample local data demonstrating the ranking layout — ready for backend API integration.</p>
+                    </div>
+                    <div class="filter-pills" id="lbFilters" role="group" aria-label="Filter by duration">
+                        <button class="pill active" type="button" data-filter="all">All</button>
+                        <button class="pill" type="button" data-filter="15s">15s</button>
+                        <button class="pill" type="button" data-filter="30s">30s</button>
+                        <button class="pill" type="button" data-filter="60s">60s</button>
+                        <button class="pill" type="button" data-filter="120s">120s</button>
+                    </div>
+                </div>
+
+                <div class="notice-banner">
+                    <span class="notice-badge">SAMPLE DATA</span>
+                    <span>This application runs locally in your browser without a backend server. Entries below are illustrative sample records alongside your local personal best.</span>
+                </div>
+
+                <div class="table-card">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Rank</th>
+                                <th>Username</th>
+                                <th class="num">WPM</th>
+                                <th class="num">Accuracy</th>
+                                <th class="num">Duration</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leaderboardBody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- STATISTICS VIEW -->
+            <section class="view" id="view-statistics" data-view="statistics" hidden>
+                <div class="page-header">
+                    <div>
+                        <span class="eyebrow">LOCAL PROGRESS</span>
+                        <h2>Statistics</h2>
+                        <p class="page-subtitle">All completed sessions are stored locally in your browser via LocalStorage.</p>
+                    </div>
+                    <button class="btn btn-danger-ghost" id="clearHistoryBtn" type="button">Clear History</button>
+                </div>
+
+                <div class="stats-summary-grid">
+                    <div class="metric-box">
+                        <span class="metric-label">TOTAL TESTS</span>
+                        <span class="metric-value" id="statTotalTests">0</span>
+                    </div>
+                    <div class="metric-box">
+                        <span class="metric-label">PERSONAL BEST</span>
+                        <span class="metric-value accent" id="statBestWpm">0 <small>WPM</small></span>
+                    </div>
+                    <div class="metric-box">
+                        <span class="metric-label">AVERAGE WPM</span>
+                        <span class="metric-value" id="statAvgWpm">0</span>
+                    </div>
+                    <div class="metric-box">
+                        <span class="metric-label">AVG ACCURACY</span>
+                        <span class="metric-value" id="statAvgAccuracy">0%</span>
+                    </div>
+                    <div class="metric-box">
+                        <span class="metric-label">TIME TYPING</span>
+                        <span class="metric-value" id="statTotalTime">0m 0s</span>
+                    </div>
+                </div>
+
+                <div class="panel-card">
+                    <div class="chart-header">
+                        <span class="chart-title">Progress Over Time</span>
+                        <span class="chart-caption" id="progressChartCaption">Complete a test to plot your progress</span>
+                    </div>
+                    <div class="canvas-wrap canvas-wrap-tall">
+                        <canvas id="progressChart" aria-label="Typing progress over previous sessions"></canvas>
+                    </div>
+                </div>
+
+                <div class="table-card">
+                    <div class="table-card-head">
+                        <h3>Recent Test History</h3>
+                        <span class="muted-text" id="historyCount">0 sessions</span>
+                    </div>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Mode</th>
+                                <th class="num">WPM</th>
+                                <th class="num">Accuracy</th>
+                                <th class="num">Consistency</th>
+                                <th class="num">Duration</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historyBody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- SETTINGS VIEW -->
+            <section class="view" id="view-settings" data-view="settings" hidden>
+                <div class="page-header">
+                    <div>
+                        <span class="eyebrow">PREFERENCES</span>
+                        <h2>Settings</h2>
+                        <p class="page-subtitle">Customize your typing workspace. Changes are saved automatically.</p>
+                    </div>
+                    <button class="btn btn-secondary" id="resetSettingsBtn" type="button">Reset Defaults</button>
+                </div>
+
+                <div class="settings-list">
+                    <div class="setting-row">
+                        <div class="setting-info">
+                            <h3>Profile name</h3>
+                            <p>Displayed on your local leaderboard entry.</p>
+                        </div>
+                        <div class="setting-control">
+                            <input class="text-input" id="settingUsername" type="text" maxlength="24" placeholder="Guest">
+                        </div>
+                    </div>
+
+                    <div class="setting-row">
+                        <div class="setting-info">
+                            <h3>Theme</h3>
+                            <p>Choose your preferred workspace palette.</p>
+                        </div>
+                        <div class="setting-control theme-swatches" id="settingTheme">
+                            <button class="swatch-btn" type="button" data-theme-value="amber">
+                                <span class="swatch" style="background:#111318;border-color:#e5a91a"></span>Amber Dark
+                            </button>
+                            <button class="swatch-btn" type="button" data-theme-value="slate">
+                                <span class="swatch" style="background:#0f172a;border-color:#fbbf24"></span>Slate
+                            </button>
+                            <button class="swatch-btn" type="button" data-theme-value="forest">
+                                <span class="swatch" style="background:#101714;border-color:#d9a441"></span>Forest
+                            </button>
+                            <button class="swatch-btn" type="button" data-theme-value="light">
+                                <span class="swatch" style="background:#f5f4f0;border-color:#c98a00"></span>Light
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="setting-row">
+                        <div class="setting-info">
+                            <h3>Font size</h3>
+                            <p>Adjust the size of the typing prompt text.</p>
+                        </div>
+                        <div class="setting-control">
+                            <select class="select-input" id="settingFontSize">
+                                <option value="20px">Small (20px)</option>
+                                <option value="24px">Medium (24px)</option>
+                                <option value="28px">Large (28px)</option>
+                                <option value="32px">Extra Large (32px)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="setting-row">
+                        <div class="setting-info">
+                            <h3>Font family</h3>
+                            <p>Select the monospace typeface for typing.</p>
+                        </div>
+                        <div class="setting-control">
+                            <select class="select-input" id="settingFontFamily">
+                                <option value="'JetBrains Mono', monospace">JetBrains Mono</option>
+                                <option value="'DM Mono', monospace">DM Mono</option>
+                                <option value="'Fira Code', monospace">Fira Code</option>
+                                <option value="'Source Code Pro', monospace">Source Code Pro</option>
+                                <option value="ui-monospace, SFMono-Regular, Menlo, monospace">System Mono</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="setting-row">
+                        <div class="setting-info">
+                            <h3>Sound effects</h3>
+                            <p>Play a subtle mechanical click on keystrokes and a soft tick on errors.</p>
+                        </div>
+                        <div class="setting-control">
+                            <label class="toggle">
+                                <input type="checkbox" id="settingSound">
+                                <span class="toggle-track"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="setting-row">
+                        <div class="setting-info">
+                            <h3>Smooth caret</h3>
+                            <p>Glide the cursor smoothly between characters as you type.</p>
+                        </div>
+                        <div class="setting-control">
+                            <label class="toggle">
+                                <input type="checkbox" id="settingSmoothCaret">
+                                <span class="toggle-track"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="setting-row">
+                        <div class="setting-info">
+                            <h3>Show live statistics</h3>
+                            <p>Display WPM, accuracy, and character counters while typing.</p>
+                        </div>
+                        <div class="setting-control">
+                            <label class="toggle">
+                                <input type="checkbox" id="settingLiveStats">
+                                <span class="toggle-track"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="setting-row">
+                        <div class="setting-info">
+                            <h3>Restart shortcut</h3>
+                            <p>Keyboard combination used to restart the active test immediately.</p>
+                        </div>
+                        <div class="setting-control">
+                            <select class="select-input" id="settingRestartShortcut">
+                                <option value="tab-enter">Tab + Enter</option>
+                                <option value="ctrl-shift-r">Ctrl + Shift + R</option>
+                                <option value="alt-r">Alt + R</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-left">
+                <span>typeflow © 2026</span>
+                <span class="footer-sep">·</span>
+                <span>Minimal typing workspace</span>
+            </div>
+            <div class="footer-right">
+                <span><kbd>esc</kbd> reset</span>
+                <span><kbd>tab</kbd> + <kbd>enter</kbd> restart</span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Subtle Toast Notification -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+
+</html>
