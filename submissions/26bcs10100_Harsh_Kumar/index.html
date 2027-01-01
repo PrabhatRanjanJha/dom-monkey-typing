@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Type Master</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+    <main class="shell">
+        <header class="top-row">
+            <h1>Type Master</h1>
+        </header>
+
+        <div class="toolbar">
+            <div class="btn-group" id="time-buttons">
+                <button class="chip-btn" type="button" data-time="15">15s</button>
+                <button class="chip-btn active" type="button" data-time="30">30s</button>
+                <button class="chip-btn" type="button" data-time="60">60s</button>
+            </div>
+            <button id="restart-btn" class="chip-btn accent-btn" type="button">Restart</button>
+        </div>
+
+        <div class="metrics-row">
+            <div class="metric-card">
+                <span class="metric-label">Time Left</span>
+                <span class="metric-value" id="time-value">30s</span>
+            </div>
+            <div class="metric-card">
+                <span class="metric-label">WPM</span>
+                <span class="metric-value" id="wpm-value">0</span>
+            </div>
+            <div class="metric-card">
+                <span class="metric-label">Accuracy</span>
+                <span class="metric-value" id="accuracy-value">0%</span>
+            </div>
+        </div>
+
+        <section id="prompt-panel" class="prompt-panel">
+            <div id="letter-stream" class="letter-stream"></div>
+        </section>
+
+        <input id="type-input" type="text" placeholder="Click here and start typing..." autocomplete="off">
+
+        <p id="result-msg" class="result-msg" hidden></p>
+
+        <p class="shortcut-hint">Press Esc anytime to restart.</p>
+    </main>
+
+    <script src="./script.js"></script>
+</body>
+
+</html>
