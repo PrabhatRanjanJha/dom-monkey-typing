@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Type Master</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header>
+            <h1>Type Master</h1>
+            <p>Test your typing speed and accuracy.</p>
+        </header>
+
+        <!-- Timer -->
+
+        <div class="timer-box">
+            <span>TIME LEFT</span>
+            <h2 id="timer">30</h2>
+        </div>
+
+        <!-- Typing area -->
+
+        <div id="typing-area">
+
+            <p id="text-container"></p>
+
+            <!-- Hidden input to capture keyboard typing -->
+
+            <input
+                type="text"
+                id="input-field"
+                autocomplete="off"
+                spellcheck="false"
+            >
+
+            <p class="hint">Click here and start typing...</p>
+
+        </div>
+
+        <!-- Restart button -->
+
+        <button id="reset-button">↻ Restart Test</button>
+
+        <!-- Results -->
+
+        <div id="result" hidden>
+
+            <h2>Test Completed!</h2>
+
+            <div class="result-stats">
+
+                <div class="result-card">
+                    <span>WPM</span>
+                    <h3 id="wpm">0</h3>
+                </div>
+
+                <div class="result-card">
+                    <span>Accuracy</span>
+                    <h3 id="accuracy">0%</h3>
+                </div>
+
+                <div class="result-card">
+                    <span>Correct</span>
+                    <h3 id="correct">0</h3>
+                </div>
+
+                <div class="result-card">
+                    <span>Incorrect</span>
+                    <h3 id="incorrect">0</h3>
+                </div>
+
+            </div>
+
+            <p class="result-message">Great job! Keep practising.</p>
+
+        </div>
+
+        <footer>
+            Press ESC to restart your test.
+        </footer>
+
+    </div>
+
+</body>
+
+</html>
