@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Type Master</title>
+    <link rel="stylesheet" href="./style.css" />
+</head>
+
+<body>
+    <main class="container">
+        <h1>Type Master</h1>
+
+        <div class="controls">
+            <div class="mode-buttons">
+                <button class="mode-btn" type="button" data-time="15">15s</button>
+                <button class="mode-btn active" type="button" data-time="30">30s</button>
+                <button class="mode-btn" type="button" data-time="60">60s</button>
+            </div>
+            <button id="reset-btn" type="button">Reset</button>
+        </div>
+
+        <div class="stats">
+            <div class="stat-box">
+                <span class="stat-label">Time</span>
+                <span id="timer-display">30s</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-label">WPM</span>
+                <span id="wpm-display">0</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-label">Accuracy</span>
+                <span id="accuracy-display">0%</span>
+            </div>
+        </div>
+
+        <div id="typing-box">
+            <div id="text-display"></div>
+        </div>
+
+        <input type="text" id="input-field" placeholder="Start typing here..." autocomplete="off" />
+
+        <p id="result-message" hidden></p>
+        <p class="hint">Press Esc to reset anytime.</p>
+    </main>
+
+    <script src="./script.js"></script>
+</body>
+
+</html>
