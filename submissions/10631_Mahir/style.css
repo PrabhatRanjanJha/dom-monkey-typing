@@ -1,0 +1,139 @@
+:root {
+  --bg: #1d2433;
+  --panel: #28314450;
+  --text: #e8ecf4;
+  --muted: #7c88a3;
+  --accent: #ffb454;
+  --error: #ff6b7a;
+  --line: 3rem;               /* height of one row of words */
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  width: min(100% - 2rem, 62rem);
+  margin: 0 auto;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Red Hat Mono", ui-monospace, Consolas, monospace;
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 2rem 0;
+}
+h1 { font-size: 1.5rem; font-weight: 600; color: var(--accent); }
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .25rem;
+  padding: .4rem;
+  border-radius: .6rem;
+  background: var(--panel);
+}
+nav span { width: 2px; height: 1.2rem; margin: 0 .5rem; background: var(--muted); opacity: .4; }
+
+button { font: inherit; cursor: pointer; border: 0; background: none; color: var(--muted); }
+button:hover { color: var(--text); }
+button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+nav button { padding: .35rem .6rem; border-radius: .35rem; font-size: .9rem; }
+nav button[aria-pressed="true"] { color: var(--accent); }
+
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+#stat { min-height: 2rem; margin-bottom: .75rem; font-size: 1.4rem; color: var(--accent); white-space: pre; }
+
+/* three visible rows; the script scrolls #words inside this */
+#box {
+  position: relative;
+  height: calc(var(--line) * 3);
+  overflow: hidden;
+  cursor: text;
+}
+#words {
+  position: relative;         /* required: the script reads offsetTop from here */
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  column-gap: 1ch;
+  font-size: 1.6rem;
+  color: var(--muted);
+  user-select: none;
+  transition: filter .15s, opacity .15s;
+}
+#words div { height: var(--line); line-height: var(--line); white-space: nowrap; }
+
+#words span { position: relative; }
+#words .c { color: var(--text); }
+#words .x { color: var(--error); text-decoration: underline; text-underline-offset: .25em; }
+
+/* caret */
+#words .cur::before,
+#words .end::after {
+  content: "";
+  position: absolute;
+  top: .05em;
+  bottom: .05em;
+  width: 2px;
+  background: var(--accent);
+  animation: blink 1s step-end infinite;
+}
+#words .cur::before { left: -1px; }
+#words .end::after { right: -1px; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* invisible, but still receives typing */
+#in {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  font-size: 16px;            /* stops iOS zooming on focus */
+}
+
+.focus-hint {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  pointer-events: none;
+}
+#box:focus-within .focus-hint { display: none; }
+#box:not(:focus-within) #words { filter: blur(5px); opacity: .5; }
+
+#res { text-align: center; }
+#res b { display: block; font-size: clamp(3rem, 12vw, 6rem); color: var(--accent); }
+#res p { margin-top: .75rem; color: var(--muted); }
+
+#again { align-self: center; padding: .6rem 1.4rem; border-radius: .5rem; background: var(--panel); }
+
+footer { padding: 2rem 0; text-align: center; font-size: .85rem; color: var(--muted); }
+kbd { font: inherit; padding: .1rem .4rem; border: 1px solid var(--muted); border-radius: .3rem; }
+
+@media (max-width: 36rem) {
+  :root { --line: 2.5rem; }
+  #words { font-size: 1.25rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
