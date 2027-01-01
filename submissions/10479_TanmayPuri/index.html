@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>type master</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: rgb(13, 17, 23);
+            color: rgb(57, 149, 246);
+        }
+
+        .heading {
+            font-size: 24px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        #input-field {
+            margin-top: 20px;
+            padding: 10px;
+            font-size: 16px;
+        }
+
+        .correct {
+            color: rgb(0, 215, 86);
+        }
+
+        .incorrect {
+            color: red;
+        }
+
+        .current {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+    <h1 class = 'heading'>Type Master</h1>
+
+    <div style="background-color: rgb(21, 27, 35); padding: 10px; margin-top: 30px; color: white;">
+        <span class="current letter"></span>
+        <span class="letter"></span>
+    </div>
+
+    <input type="text" id="input-field" placeholder="Type here..." style="background-color: rgb(21, 27, 35); color: white; margin-right: 50px; " />
+
+    <br>
+    <br>
+    <timer style="margin-top: 30px; margin-bottom: 10px ;">
+    <button class="mode" data-time="15">15s</button>
+    <button class="mode" data-time="30">30s</button>
+    <button class="mode" data-time="60">60s</button>
+    </timer>
+
+    <p id="timer">Time: 30s</p>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
