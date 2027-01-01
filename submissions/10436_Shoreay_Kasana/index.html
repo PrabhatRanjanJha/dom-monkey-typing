@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monkey Typing Test</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>🐵 Monkey Typing</h1>
+        <p class="subtitle">Test your typing speed and accuracy!</p>
+
+        <div class="stats">
+            <div class="stat">
+                <h2 id="timer">60</h2>
+                <p>Seconds</p>
+            </div>
+
+            <div class="stat">
+                <h2 id="wpm">0</h2>
+                <p>WPM</p>
+            </div>
+
+            <div class="stat">
+                <h2 id="accuracy">100%</h2>
+                <p>Accuracy</p>
+            </div>
+        </div>
+
+        <div id="textDisplay"></div>
+
+        <textarea id="typingInput" placeholder="Click Start Test to begin..." disabled></textarea>
+
+        <button id="startBtn">Start Test</button>
+
+        <h2 id="result"></h2>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

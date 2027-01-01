@@ -1,0 +1,134 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #f6d365, #fda085);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    background: white;
+    width: 100%;
+    max-width: 750px;
+    padding: 35px;
+    border-radius: 18px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    text-align: center;
+}
+
+h1 {
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #777;
+    margin-bottom: 30px;
+}
+
+.stats {
+    display: flex;
+    justify-content: space-around;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.stat {
+    background: #fff4e6;
+    padding: 18px;
+    border-radius: 12px;
+    flex: 1;
+}
+
+.stat h2 {
+    color: #e67e22;
+    font-size: 28px;
+}
+
+.stat p {
+    color: #666;
+    margin-top: 5px;
+}
+
+#textDisplay {
+    background: #f7f7f7;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: left;
+    font-size: 19px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+    color: #555;
+}
+
+#textDisplay span.correct {
+    color: #16a34a;
+}
+
+#textDisplay span.incorrect {
+    color: #dc2626;
+    background: #fee2e2;
+}
+
+textarea {
+    width: 100%;
+    height: 120px;
+    padding: 15px;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    font-size: 17px;
+    resize: none;
+    outline: none;
+    margin-bottom: 20px;
+}
+
+textarea:focus {
+    border-color: #e67e22;
+}
+
+button {
+    background: #e67e22;
+    color: white;
+    border: none;
+    padding: 14px 30px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #d35400;
+}
+
+#result {
+    margin-top: 25px;
+    color: #16a34a;
+    font-size: 22px;
+}
+
+@media (max-width: 500px) {
+    .container {
+        padding: 20px;
+    }
+
+    .stats {
+        gap: 8px;
+    }
+
+    .stat {
+        padding: 12px 5px;
+    }
+
+    #textDisplay {
+        font-size: 16px;
+    }
+}
