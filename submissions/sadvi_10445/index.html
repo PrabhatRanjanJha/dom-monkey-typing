@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Type Master</title>
+
+    <link rel="stylesheet" href="typemaster.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header>
+            <h1>Type Master</h1>
+            <p class="subtitle">Improve your typing speed and accuracy</p>
+        </header>
+
+        <!-- SETTINGS -->
+
+        <section class="settings">
+
+            <div class="setting-group">
+                <p class="setting-label">MODE</p>
+
+                <div class="segmented-control">
+                    <button class="mode-btn selected" data-mode="time" type="button">
+                        Time
+                    </button>
+
+                    <button class="mode-btn" data-mode="words" type="button">
+                        Words
+                    </button>
+                </div>
+            </div>
+
+            <div class="setting-group" id="timeSettings">
+                <p class="setting-label">DURATION</p>
+
+                <div class="segmented-control">
+                    <button class="time-btn" data-time="15" type="button">15</button>
+                    <button class="time-btn selected" data-time="30" type="button">30</button>
+                    <button class="time-btn" data-time="60" type="button">60</button>
+                    <button class="time-btn" data-time="120" type="button">120</button>
+                </div>
+            </div>
+
+            <div class="setting-group hidden" id="wordSettings">
+                <p class="setting-label">WORD COUNT</p>
+
+                <div class="segmented-control">
+                    <button class="word-btn selected" data-words="10" type="button">10</button>
+                    <button class="word-btn" data-words="25" type="button">25</button>
+                    <button class="word-btn" data-words="50" type="button">50</button>
+                    <button class="word-btn" data-words="100" type="button">100</button>
+                </div>
+            </div>
+
+            <div class="setting-group">
+                <p class="setting-label">EXTRA OPTIONS</p>
+
+                <div class="toggle-options">
+
+                    <label class="toggle-pill">
+                        <input type="checkbox" id="punctuation">
+                        <span>Punctuation</span>
+                    </label>
+
+                    <label class="toggle-pill">
+                        <input type="checkbox" id="numbers">
+                        <span>Numbers</span>
+                    </label>
+
+                </div>
+            </div>
+
+            <button id="themeBtn" type="button">☾ Theme</button>
+
+        </section>
+
+
+        <!-- TIMER -->
+
+        <div id="timer">30</div>
+
+
+        <!-- TEXT TO TYPE -->
+
+        <div class="typing-box" id="textDisplay"></div>
+
+
+        <!-- INPUT -->
+
+        <textarea
+            id="typingInput"
+            placeholder="Start typing here..."
+            spellcheck="false"
+            autocomplete="off"
+        ></textarea>
+
+
+        <!-- RESTART -->
+
+        <button id="resetBtn" type="button">Restart ↻</button>
+
+
+        <!-- RESULTS -->
+
+        <section class="results">
+
+            <h2>Typing Results</h2>
+
+            <div class="stats-container">
+
+                <div class="stat-card">
+                    <span id="wpm">0</span>
+                    <p>WPM</p>
+                </div>
+
+                <div class="stat-card">
+                    <span id="accuracy">0%</span>
+                    <p>Accuracy</p>
+                </div>
+
+                <div class="stat-card">
+                    <span id="rawWpm">0</span>
+                    <p>Raw WPM</p>
+                </div>
+
+                <div class="stat-card">
+                    <span id="netWpm">0</span>
+                    <p>Net WPM</p>
+                </div>
+
+                <div class="stat-card">
+                    <span id="consistency">0%</span>
+                    <p>Consistency</p>
+                </div>
+
+            </div>
+
+            <p id="best">Personal Best: 0 WPM</p>
+
+        </section>
+
+
+        <p id="status">Choose your mode and start typing!</p>
+
+        <p class="shortcut">
+            Shortcuts: Esc = Restart | Tab + Enter = Restart
+        </p>
+
+    </div>
+
+    <script src="typemaster.js"></script>
+
+</body>
+</html>

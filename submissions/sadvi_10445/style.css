@@ -1,0 +1,455 @@
+
+/* ==========================
+   GENERAL PAGE
+========================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 20px;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    background: #f3f0f8;
+    color: #352d45;
+    transition: 0.2s;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+}
+
+/* ==========================
+   HEADING
+========================== */
+
+.heading {
+    text-align: center;
+    font-size: 30px;
+    color: #51436d;
+    margin-bottom: 25px;
+}
+
+/* ==========================
+   SETTINGS MAIN BOX
+========================== */
+
+.settings {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    flex-wrap: wrap;
+    gap: 15px;
+
+    background: #ffffff;
+    border: 2px solid #d5cce3;
+    border-radius: 10px;
+    padding: 22px;
+    margin-bottom: 25px;
+}
+
+/* Individual settings boxes */
+
+.setting-group {
+    flex: 1;
+    min-width: 200px;
+
+    background: #faf9fc;
+    border: 2px solid #d8d0e5;
+    border-radius: 8px;
+
+    padding: 15px;
+    margin-bottom: 0;
+}
+
+.setting-group label {
+    display: block;
+    font-weight: 600;
+    color: #51436d;
+    margin-bottom: 12px;
+}
+
+/* ==========================
+   SEGMENTED CONTROLS
+========================== */
+
+.segmented-control {
+    display: flex;
+    flex-direction: row;
+    gap: 5px;
+    padding: 4px;
+
+    background: #eeeaf4;
+    border: 1px solid #d1c7df;
+    border-radius: 7px;
+}
+
+.segmented-control button {
+    flex: 1;
+    padding: 10px 8px;
+
+    border: 1px solid transparent;
+    border-radius: 5px;
+
+    background: transparent;
+    color: #51436d;
+
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.segmented-control button:hover {
+    background: #e2dbea;
+}
+
+.segmented-control button.selected {
+    background: #66518b;
+    color: #ffffff;
+    border-color: #66518b;
+}
+
+/* ==========================
+   EXTRA OPTIONS
+========================== */
+
+.extra-options {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.toggle-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 9px 15px;
+
+    border: 1px solid #d1c7df;
+    border-radius: 6px;
+
+    background: #eeeaf4;
+    color: #51436d;
+    cursor: pointer;
+}
+
+/* ==========================
+   TIMER
+========================== */
+
+#timer {
+    text-align: left;
+    font-size: 32px;
+    font-weight: bold;
+    color: #66518b;
+    margin: 20px 0 12px 5px;
+}
+
+/* ==========================
+   TYPING AREA
+========================== */
+
+.typing-box {
+    background: #eae5f2;
+    border: 2px solid #c9bfd9;
+    border-radius: 9px;
+
+    padding: 22px;
+    margin-bottom: 18px;
+
+    color: #352d45;
+}
+
+#textDisplay {
+    font-size: 20px;
+    line-height: 1.8;
+    letter-spacing: 0.4px;
+    color: #827790;
+    word-wrap: break-word;
+}
+
+.letter {
+    color: #827790;
+}
+
+.correct {
+    color: #21845f;
+}
+
+.incorrect {
+    color: #c43d58;
+    background: #f8dfe6;
+    border-radius: 2px;
+}
+
+.active {
+    border-left: 2px solid #66518b;
+}
+
+/* ==========================
+   TYPING INPUT
+========================== */
+
+#typingInput {
+    width: 100%;
+    min-height: 100px;
+
+    margin-top: 18px;
+    padding: 14px;
+
+    font-size: 17px;
+    font-family: Arial, sans-serif;
+
+    color: #352d45;
+    background: #faf9fc;
+
+    border: 2px solid #c9bfd9;
+    border-radius: 7px;
+
+    outline: none;
+    resize: vertical;
+}
+
+#typingInput:focus {
+    border-color: #66518b;
+}
+
+/* ==========================
+   RESTART BUTTON
+========================== */
+
+#resetBtn {
+    display: block;
+    margin: 20px auto;
+    padding: 11px 25px;
+
+    background: #66518b;
+    color: #ffffff;
+
+    border: 1px solid #584477;
+    border-radius: 6px;
+
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#resetBtn:hover {
+    background: #584477;
+}
+
+/* ==========================
+   THEME BUTTON
+========================== */
+
+#themeBtn {
+    padding: 9px 15px;
+
+    background: #eeeaf4;
+    color: #51436d;
+
+    border: 1px solid #d1c7df;
+    border-radius: 6px;
+
+    cursor: pointer;
+}
+
+/* ==========================
+   RESULTS
+========================== */
+
+.stats-container {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+
+    margin-top: 25px;
+}
+
+.stat-card {
+    flex: 1;
+    min-width: 130px;
+
+    padding: 18px;
+    text-align: center;
+
+    background: #ffffff;
+    border: 1px solid #d8d0e5;
+    border-radius: 8px;
+}
+
+.stat-card h3 {
+    font-size: 14px;
+    color: #827790;
+    margin-bottom: 10px;
+}
+
+.stat-card p {
+    font-size: 23px;
+    font-weight: bold;
+    color: #51436d;
+}
+
+/* ==========================
+   STATUS
+========================== */
+
+#status {
+    text-align: center;
+    margin-top: 15px;
+    font-weight: 600;
+    color: #66518b;
+}
+
+/* ==========================
+   DARK THEME
+========================== */
+
+body.dark {
+    background: #292333;
+    color: #eeeaf4;
+}
+
+body.dark .heading {
+    color: #e5dcef;
+}
+
+body.dark .settings {
+    background: #342d40;
+    border-color: #665b78;
+}
+
+body.dark .setting-group {
+    background: #3b3349;
+    border-color: #716481;
+}
+
+body.dark .setting-group label {
+    color: #e5dcef;
+}
+
+body.dark .segmented-control {
+    background: #292333;
+    border-color: #716481;
+}
+
+body.dark .segmented-control button {
+    color: #e5dcef;
+}
+
+body.dark .segmented-control button:hover {
+    background: #4a4059;
+}
+
+body.dark .segmented-control button.selected {
+    background: #8069a8;
+    color: #ffffff;
+    border-color: #8069a8;
+}
+
+body.dark .toggle-pill {
+    background: #3b3349;
+    color: #e5dcef;
+    border-color: #716481;
+}
+
+body.dark #timer {
+    color: #c5afe9;
+}
+
+body.dark .typing-box {
+    background: #3b3349;
+    border-color: #716481;
+    color: #eeeaf4;
+}
+
+body.dark #textDisplay,
+body.dark .letter {
+    color: #bcb2ca;
+}
+
+body.dark .correct {
+    color: #65d6a4;
+}
+
+body.dark .incorrect {
+    color: #ff91a5;
+    background: #553441;
+}
+
+body.dark #typingInput {
+    background: #292333;
+    color: #eeeaf4;
+    border-color: #716481;
+}
+
+body.dark #typingInput:focus {
+    border-color: #a18ac9;
+}
+
+body.dark .stat-card {
+    background: #3b3349;
+    border-color: #716481;
+}
+
+body.dark .stat-card h3 {
+    color: #bcb2ca;
+}
+
+body.dark .stat-card p {
+    color: #eeeaf4;
+}
+
+body.dark #themeBtn {
+    background: #3b3349;
+    color: #eeeaf4;
+    border-color: #716481;
+}
+
+body.dark #status {
+    color: #c5afe9;
+}
+
+/* ==========================
+   RESPONSIVE DESIGN
+========================== */
+
+@media (max-width: 600px) {
+
+    body {
+        margin: 10px;
+        padding: 10px;
+    }
+
+    .settings {
+        flex-direction: column;
+        padding: 14px;
+    }
+
+    .setting-group {
+        width: 100%;
+    }
+
+    .typing-box {
+        padding: 14px;
+    }
+
+    #textDisplay {
+        font-size: 17px;
+    }
+
+    .stats-container {
+        flex-wrap: wrap;
+    }
+
+    .stat-card {
+        min-width: 110px;
+    }
+}
