@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Type Master</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    
+    <h1>Type Master</h1>
+
+    <p>Time: <span id="time-remaining">30</span>s</p>
+
+    <div id="typing-passage"></div>
+
+    <input id="typing-input" type="text" placeholder="Start typing..."/>
+    
+    <button id="restart-test" type="button">Reset</button>
+
+    <div id="test-results">
+      <p>WPM: <span id="words-per-minute">0</span></p>
+      <p>Accuracy: <span id="typing-accuracy">100</span>%</p>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
