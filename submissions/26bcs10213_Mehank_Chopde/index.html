@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Monkey Typing</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="wrapper">
+        <div class="header">
+            <h2>Monkey Typing</h2>
+            <p>Check your typing speed and accuracy.</p>
+        </div>
+
+        <div class="stats">
+            <div class="stat-box"><span>Time</span><h3 id="timer">30s</h3></div>
+            <div class="stat-box"><span>WPM</span><h3 id="wpm">0</h3></div>
+            <div class="stat-box"><span>Accuracy</span><h3 id="accuracy">0%</h3></div>
+        </div>
+
+        <div class="content">
+            <div id="text">Small steps every day lead to big results over time.</div>
+
+            <textarea id="userInput" placeholder="Click Start and type here..." disabled></textarea>
+
+            <div class="buttons">
+                <button onclick="startTest()">Start</button>
+                <button class="stop-btn" onclick="stopTest()">Stop</button>
+                <button class="reset-btn" onclick="resetTest()">Reset</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
