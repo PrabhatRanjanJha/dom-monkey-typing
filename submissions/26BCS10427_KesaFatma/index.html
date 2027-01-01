@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monkey Typing</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Monkeyyy Typingggg</h1>
+        <p>Let's seee how fast you can type!!!</p>
+        <div id="text">
+            The quick brown fox jumps over the lazy dog.
+        </div>
+        <textarea id="userInput" placeholder="Start typing here..." disabled></textarea>
+        <h3>Time: <span id="timer">30</span> seconds</h3>
+        <h3>WPM: <span id="wpm">0</span></h3>
+        <h3>Accuracy: <span id="accuracy">0</span>%</h3>
+        <button type="button" onclick="startTest()">Start Test</button>
+        <button type="button" onclick="resetTest()">Reset</button>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
