@@ -1,0 +1,41 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 30px;
+}
+
+#sentence {
+    font-size: 22px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+}
+
+.letter {
+    color: #777;
+}
+
+.correct {
+    color: green;
+}
+
+.incorrect {
+    color: red;
+    background-color: #ffe5e5;
+}
+
+.current {
+    border-bottom: 2px solid black;
+}
+
+#input-field {
+    width: 300px;
+    padding: 10px;
+    font-size: 16px;
+}
+
+button {
+    padding: 8px 14px;
+}
+
+#message {
+    font-weight: bold;
+}
